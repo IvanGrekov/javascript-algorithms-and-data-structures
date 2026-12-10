@@ -27,11 +27,62 @@ class MaxBinaryHeap {
 
         return valueIndex;
     }
+
+    extractMax() {
+        if (this.values.length === 0) {
+            return null;
+        }
+
+        [this.values[0], this.values[this.values.length - 1]] = [this.values[this.values.length - 1], this.values[0]];
+        const removingNode = this.values.pop();
+
+        this.sinkDown();
+
+        return removingNode;
+    }
+
+    getChildrenIndexes(index) {
+        return [index * 2 + 1, index * 2 + 2];
+    }
+
+    sinkDown() {
+        let i = 0;
+        while (i < this.values.length) {
+            const el = this.values[i];
+            const [left, right] = this.getChildrenIndexes(i);
+
+            if (left >= this.values.length) {
+                break;
+            }
+
+            const leftEl = this.values[left];
+            const rightEl = this.values[right];
+            if (
+                (el >= leftEl || typeof leftEl === "undefined")
+                && (el >= rightEl || typeof rightEl === "undefined")
+            ) {
+                break;
+            }
+
+            const swapIndex = leftEl > rightEl ? left : right;
+            [this.values[swapIndex], this.values[i]] = [this.values[i], this.values[swapIndex]];
+            i = swapIndex;
+        }
+    }
 }
 
 const maxHeap = new MaxBinaryHeap();
-maxHeap.insert(10);
-maxHeap.insert(20);
-maxHeap.insert(5);
-maxHeap.insert(30);
+maxHeap.insert(1)
+maxHeap.insert(2)
+maxHeap.insert(3)
+maxHeap.insert(4)
+maxHeap.insert(5)
+maxHeap.insert(6)
+maxHeap.extractMax()
+console.log(maxHeap.values);
+
+maxHeap.extractMax()
+console.log(maxHeap.values);
+
+maxHeap.extractMax()
 console.log(maxHeap.values);
