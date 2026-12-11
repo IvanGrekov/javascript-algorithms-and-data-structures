@@ -81,6 +81,7 @@ class PriorityQueue {
 
 const priorityQueue = new PriorityQueue();
 priorityQueue.insert(1, 1)
+priorityQueue.insert(1, 1)
 priorityQueue.insert(2, 2)
 priorityQueue.insert(3, 3)
 priorityQueue.insert(4, 4)
