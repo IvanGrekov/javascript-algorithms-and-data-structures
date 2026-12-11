@@ -25,7 +25,7 @@ class PriorityQueue {
 
         while (nodeIndex > 0) {
             const parentIndex = this.getParentIndex(nodeIndex);
-            if (this.values[parentIndex].priority >= this.values[nodeIndex].priority) {
+            if (this.values[parentIndex].priority < this.values[nodeIndex].priority) {
                 break;
             }
 
@@ -66,13 +66,13 @@ class PriorityQueue {
             const leftPriority = this.values[leftChild].priority;
             const rightPriority = this.values[rightChild]?.priority;
             if (
-                (nodePriority >= leftPriority || typeof leftPriority === "undefined")
-                && (nodePriority >= rightPriority || typeof rightPriority === "undefined")
+                (nodePriority < leftPriority || typeof leftPriority === "undefined")
+                && (nodePriority < rightPriority || typeof rightPriority === "undefined")
             ) {
                 break;
             }
 
-            const swapIndex = leftPriority > rightPriority ? leftChild : rightChild;
+            const swapIndex = leftPriority < rightPriority ? leftChild : rightChild;
             [this.values[swapIndex], this.values[i]] = [this.values[i], this.values[swapIndex]];
             i = swapIndex;
         }
