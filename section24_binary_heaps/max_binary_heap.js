@@ -49,14 +49,14 @@ class MaxBinaryHeap {
         let i = 0;
         while (i < this.values.length) {
             const el = this.values[i];
-            const [left, right] = this.getChildrenIndexes(i);
+            const [leftChild, rightChild] = this.getChildrenIndexes(i);
 
-            if (left >= this.values.length) {
+            if (leftChild >= this.values.length) {
                 break;
             }
 
-            const leftEl = this.values[left];
-            const rightEl = this.values[right];
+            const leftEl = this.values[leftChild];
+            const rightEl = this.values[rightChild];
             if (
                 (el >= leftEl || typeof leftEl === "undefined")
                 && (el >= rightEl || typeof rightEl === "undefined")
@@ -64,7 +64,7 @@ class MaxBinaryHeap {
                 break;
             }
 
-            const swapIndex = leftEl > rightEl ? left : right;
+            const swapIndex = leftEl > rightEl ? leftChild : rightChild;
             [this.values[swapIndex], this.values[i]] = [this.values[i], this.values[swapIndex]];
             i = swapIndex;
         }
