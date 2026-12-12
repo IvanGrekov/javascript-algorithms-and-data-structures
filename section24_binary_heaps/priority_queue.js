@@ -7,42 +7,42 @@ class Node {
 
 class PriorityQueue {
     constructor() {
-        this.values = [];
+        this.nodes = [];
     }
 
     getParentIndex(index) {
         return Math.floor((index - 1) / 2);
     }
 
-    insert(value, priority) {
+    enqueue(value, priority) {
         const node = new Node(value, priority);
-        const valuesLength = this.values.push(node);
-        let nodeIndex = valuesLength - 1;
+        const nodesLength = this.nodes.push(node);
+        let nodeIndex = nodesLength - 1;
 
-        if (valuesLength === 1) {
+        if (nodesLength === 1) {
             return nodeIndex;
         }
 
         while (nodeIndex > 0) {
             const parentIndex = this.getParentIndex(nodeIndex);
-            if (this.values[parentIndex].priority < this.values[nodeIndex].priority) {
+            if (this.nodes[parentIndex].priority < this.nodes[nodeIndex].priority) {
                 break;
             }
 
-            [this.values[parentIndex], this.values[nodeIndex]] = [this.values[nodeIndex], this.values[parentIndex]];
+            [this.nodes[parentIndex], this.nodes[nodeIndex]] = [this.nodes[nodeIndex], this.nodes[parentIndex]];
             nodeIndex = parentIndex;
         }
 
         return nodeIndex;
     }
 
-    extractMax() {
-        if (this.values.length === 0) {
+    dequeue() {
+        if (this.nodes.length === 0) {
             return null;
         }
 
-        [this.values[0], this.values[this.values.length - 1]] = [this.values[this.values.length - 1], this.values[0]];
-        const removingNode = this.values.pop();
+        [this.nodes[0], this.nodes[this.nodes.length - 1]] = [this.nodes[this.nodes.length - 1], this.nodes[0]];
+        const removingNode = this.nodes.pop();
 
         this.sinkDown();
 
@@ -54,17 +54,17 @@ class PriorityQueue {
     }
 
     sinkDown() {
-        let i = 0;
-        while (i < this.values.length) {
-            const nodePriority = this.values[i].priority;
-            const [leftChild, rightChild] = this.getChildrenIndexes(i);
+        let sinkingNodeIndex = 0;
+        while (sinkingNodeIndex < this.nodes.length) {
+            const nodePriority = this.nodes[sinkingNodeIndex].priority;
+            const [leftChildIndex, rightChildIndex] = this.getChildrenIndexes(sinkingNodeIndex);
 
-            if (leftChild >= this.values.length) {
+            if (leftChildIndex >= this.nodes.length) {
                 break;
             }
 
-            const leftPriority = this.values[leftChild].priority;
-            const rightPriority = this.values[rightChild]?.priority;
+            const leftPriority = this.nodes[leftChildIndex]?.priority;
+            const rightPriority = this.nodes[rightChildIndex]?.priority;
             if (
                 (nodePriority < leftPriority || typeof leftPriority === "undefined")
                 && (nodePriority < rightPriority || typeof rightPriority === "undefined")
@@ -72,27 +72,27 @@ class PriorityQueue {
                 break;
             }
 
-            const swapIndex = leftPriority < rightPriority ? leftChild : rightChild;
-            [this.values[swapIndex], this.values[i]] = [this.values[i], this.values[swapIndex]];
-            i = swapIndex;
+            const swapIndex = leftPriority < rightPriority ? leftChildIndex : rightChildIndex;
+            [this.nodes[swapIndex], this.nodes[sinkingNodeIndex]] = [this.nodes[sinkingNodeIndex], this.nodes[swapIndex]];
+            sinkingNodeIndex = swapIndex;
         }
     }
 }
 
 const priorityQueue = new PriorityQueue();
-priorityQueue.insert(1, 1)
-priorityQueue.insert(1, 1)
-priorityQueue.insert(2, 2)
-priorityQueue.insert(3, 3)
-priorityQueue.insert(4, 4)
-priorityQueue.insert(5, 5)
-priorityQueue.insert(6, 6)
-console.log(priorityQueue.values);
-priorityQueue.extractMax()
-console.log(priorityQueue.values);
+priorityQueue.enqueue("highest priority", 1)
+priorityQueue.enqueue("highest priority", 1)
+priorityQueue.enqueue("high priority", 2)
+priorityQueue.enqueue("medium priority", 3)
+priorityQueue.enqueue("low priority", 4)
+priorityQueue.enqueue("lower priority", 5)
+priorityQueue.enqueue("lowest priority", 6)
+console.log(priorityQueue.nodes);
+priorityQueue.dequeue()
+console.log(priorityQueue.nodes);
 
-priorityQueue.extractMax()
-console.log(priorityQueue.values);
+priorityQueue.dequeue()
+console.log(priorityQueue.nodes);
 
-priorityQueue.extractMax()
-console.log(priorityQueue.values);
+priorityQueue.dequeue()
+console.log(priorityQueue.nodes);
